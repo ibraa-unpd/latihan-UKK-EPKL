@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class PerusahaanController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $perusahaan = Perusahaan::latest()->get();
         return view('perusahaan.index', compact('perusahaan'));
