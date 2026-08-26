@@ -15,10 +15,10 @@
     </div>
 
     <div class="mb-3">
-        <label class="form-label">Bidang Usaha</label>
-        <input type="text" name="bidang_usaha" class="form-control" value="{{ old('bidang_usaha') }}">
-        @error('bidang_usaha') <small class="text-danger">{{ $message }}</small> @enderror
-    </div>
+    <label class="form-label">Bidang Usaha</label>
+    <input type="text" name="bidang_usaha" class="form-control" value="{{ old('bidang_usaha') }}">
+    @error('bidang_usaha') <small class="text-danger">{{ $message }}</small> @enderror
+</div>
 
     <div class="mb-3">
         <label class="form-label">Alamat</label>
@@ -34,4 +34,4 @@
     <a href="{{ route('perusahaan.index') }}" class="btn btn-secondary">Batal</a>
     <button type="submit" class="btn btn-primary">Simpan</button>
 </form>
-@endsectiongit 
+@endsection
