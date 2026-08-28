@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Perusahaan;
+use App\Models\Kompetensi;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -12,16 +13,12 @@ class SiswaFactory extends Factory
 {
     public function definition(): array
     {
-        $tanggalMulai = $this->faker->dateTimeBetween('-3 months', 'now');
-        $tanggalSelesai = $this->faker->dateTimeBetween($tanggalMulai, '+3 months');
-
         return [
-            'nis' => $this->faker->unique()->numerify('#########'),
+            'nis' => $this->faker->unique()->numerify('########'),
             'nama' => $this->faker->name(),
             'kelas' => $this->faker->randomElement(['XI RPL 1', 'XI RPL 2', 'XI TKJ 1']),
-            'tanggal_mulai_pkl' => $tanggalMulai,
-            'tanggal_selesai_pkl' => $tanggalSelesai,
             'perusahaan_id' => Perusahaan::inRandomOrder()->first()?->id ?? Perusahaan::factory(),
+            'kompetensi_id' => Kompetensi::inRandomOrder()->first()?->id ?? Kompetensi::factory(),
         ];
     }
 }

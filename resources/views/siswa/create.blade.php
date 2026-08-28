@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tambah Siswa')
+@section('title', 'Tambah Siswa PKL')
 
 @section('content')
 <h3>Tambah Siswa PKL</h3>
@@ -40,18 +40,19 @@
     </div>
 
     <div class="mb-3">
-        <label class="form-label">Tanggal Mulai PKL</label>
-        <input type="date" name="tanggal_mulai_pkl" class="form-control" value="{{ old('tanggal_mulai_pkl') }}">
-        @error('tanggal_mulai_pkl') <small class="text-danger">{{ $message }}</small> @enderror
+        <label class="form-label">Kompetensi Keahlian</label>
+        <select name="kompetensi_id" class="form-select">
+            <option value="">-- Pilih Kompetensi Keahlian --</option>
+            @foreach($kompetensi as $kp)
+                <option value="{{ $kp->id }}" {{ old('kompetensi_id') == $kp->id ? 'selected' : '' }}>
+                    {{ $kp->nama_kompetensi }} ({{ $kp->singkatan }})
+                </option>
+            @endforeach
+        </select>
+        @error('kompetensi_id') <small class="text-danger">{{ $message }}</small> @enderror
     </div>
 
-    <div class="mb-3">
-        <label class="form-label">Tanggal Selesai PKL</label>
-        <input type="date" name="tanggal_selesai_pkl" class="form-control" value="{{ old('tanggal_selesai_pkl') }}">
-        @error('tanggal_selesai_pkl') <small class="text-danger">{{ $message }}</small> @enderror
-    </div>
-
-    <a href="{{ route('siswa.index') }}" class="btn btn-secondary">Batal</a>
     <button type="submit" class="btn btn-primary">Simpan</button>
+    <a href="{{ route('siswa.index') }}" class="btn btn-secondary">Batal</a>
 </form>
 @endsection

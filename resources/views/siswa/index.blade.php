@@ -8,6 +8,10 @@
     <a href="{{ route('siswa.create') }}" class="btn btn-primary">+ Tambah Siswa</a>
 </div>
 
+@if(session('success'))
+    <div class="alert alert-success">{{ session('success') }}</div>
+@endif
+
 <table class="table table-bordered table-striped">
     <thead class="table-dark">
         <tr>
@@ -16,8 +20,7 @@
             <th>Nama</th>
             <th>Kelas</th>
             <th>Perusahaan</th>
-            <th>Mulai PKL</th>
-            <th>Selesai PKL</th>
+            <th>Kompetensi</th>
             <th>Aksi</th>
         </tr>
     </thead>
@@ -29,13 +32,12 @@
             <td>{{ $item->nama }}</td>
             <td>{{ $item->kelas }}</td>
             <td>{{ $item->perusahaan->nama_perusahaan ?? '-' }}</td>
-            <td>{{ $item->tanggal_mulai_pkl }}</td>
-            <td>{{ $item->tanggal_selesai_pkl }}</td>
+            <td>{{ $item->kompetensi->nama_kompetensi ?? '-' }}</td>
             <td>
                 <a href="{{ route('siswa.show', $item->id) }}" class="btn btn-sm btn-info">Detail</a>
                 <a href="{{ route('siswa.edit', $item->id) }}" class="btn btn-sm btn-warning">Edit</a>
                 <form action="{{ route('siswa.destroy', $item->id) }}" method="POST" class="d-inline"
-                      onsubmit="return confirm('Yakin hapus data ini?')">
+                    onsubmit="return confirm('Yakin hapus data ini?')">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
@@ -44,7 +46,7 @@
         </tr>
         @empty
         <tr>
-            <td colspan="8" class="text-center">Belum ada data siswa.</td>
+            <td colspan="7" class="text-center">Belum ada data siswa.</td>
         </tr>
         @endforelse
     </tbody>
